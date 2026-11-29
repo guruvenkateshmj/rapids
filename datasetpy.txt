@@ -1,0 +1,16 @@
+Train chips: 252
+Valid chips: 89
+
+One train sample
+  image: (2, 256, 256) torch.float32
+  label: (256, 256) torch.int64
+  image min / max: -3.00 / 3.27
+  any NaN left?   False
+  label values:   [0]
+
+One valid sample (full size)
+  image: (2, 512, 512)   label: (512, 512)
+
+One full pass over train in batches of 8: 2.6 s
+  last batch image: (4, 2, 256, 256)
+  last batch label: (4, 256, 256)

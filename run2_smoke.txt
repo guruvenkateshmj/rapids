@@ -1,0 +1,2 @@
+Device: mps
+Epoch   1/100  train_loss 0.4236  val_loss 0.2672  val_IoU 0.5399  lr 0.001000  38.7s  <- best, saved

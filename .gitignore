@@ -3,3 +3,4 @@ data/
 *.png
 __pycache__/
 checkpoints/
+*.save

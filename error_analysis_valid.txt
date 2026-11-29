@@ -1,0 +1,37 @@
+Device: mps
+
+valid: 89 chips, 85 scored, 4 with no water at all (nothing to find, nothing predicted)
+Wrong pixels: 537,394 false alarms vs 467,440 missed water (53% / 47%)
+
+Worst chips:
+  Ghana_1033830      IoU 0.311  water  41.5%  FP   1,140  FN  66,343
+  Somalia_12849      IoU 0.219  water  19.4%  FP  48,874  FN  18,368
+  Paraguay_581976    IoU 0.624  water  56.8%  FP   4,406  FN  53,136
+  Ghana_868803       IoU 0.685  water  55.0%  FP   2,225  FN  43,919
+  Pakistan_94095     IoU 0.552  water  29.7%  FP  36,070  FN   4,080
+  Paraguay_305760    IoU 0.421  water  16.7%  FP  16,469  FN  18,392
+  Spain_4282030      IoU 0.733  water  37.4%  FP  24,425  FN   8,269
+  India_1050276      IoU 0.431  water  19.2%  FP   7,994  FN  24,436
+Best chips:
+  Paraguay_7894      IoU 0.000  water   0.0%
+  Paraguay_205585    IoU 0.000  water   0.0%
+  Ghana_142312       IoU 0.000  water   0.0%
+
+Mean per-chip IoU by country:
+  Ghana        0.324   (7 chips)
+  India        0.415   (14 chips)
+  Mekong       0.618   (6 chips)
+  Nigeria      0.517   (4 chips)
+  Pakistan     0.216   (6 chips)
+  Paraguay     0.344   (14 chips)
+  Somalia      0.060   (5 chips)
+  Spain        0.659   (6 chips)
+  Sri-Lanka    0.342   (9 chips)
+  USA          0.424   (14 chips)
+
+Mean per-chip IoU by how much water the chip has:
+  under 1% water   0.127   (27 chips)
+  1-10% water      0.376   (33 chips)
+  over 10% water   0.695   (25 chips)
+
+Saved error_analysis/valid/per_chip.csv and 8 pictures in error_analysis/valid/

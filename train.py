@@ -23,9 +23,9 @@ BATCH_SIZE = 8
 CROP_SIZE =256
 LEARNING_RATE = 1e-3
 CLASS_WEIGHTS = [1.0, 3.0]    # dry, water  (sqrt of the 9.5 : 1 imbalance)
-SEED = 42
-BASE = 64
-RUN_NAME = "run2_base64"
+SEED = 2
+BASE = 32
+RUN_NAME = "run2_base32_seed2"
 CHECKPOINT = f"checkpoints/{RUN_NAME}_best.pt"
 LOG_FILE = f"{RUN_NAME}_log.csv"
 # --- Reproducibility: same seed -> same crops, shuffles and start weights.
