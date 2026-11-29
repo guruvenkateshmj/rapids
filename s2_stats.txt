@@ -1,0 +1,15 @@
+Training chips: 252
+  50/252 chips done
+  100/252 chips done
+  150/252 chips done
+  200/252 chips done
+  250/252 chips done
+
+Done in 4.0 s
+B3 green   mean   1392.1  std   716.0  zeros 1,331,613
+B8 NIR     mean   2676.7  std   961.0  zeros 1,325,322
+B11 SWIR1  mean   2074.4  std   944.5  zeros 1,393,612
+B12 SWIR2  mean   1204.7  std   752.7  zeros 1,402,289
+NaN values: 0  (0.0000 %)
+
+Saved stats_s2.json
