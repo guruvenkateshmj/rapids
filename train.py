@@ -7,6 +7,7 @@
 #   3. if this is the best IoU so far, save the weights
 #   4. write one line to training_log.csv
 
+import sys
 import os
 import time
 import numpy as np
@@ -23,9 +24,11 @@ BATCH_SIZE = 8
 CROP_SIZE =256
 LEARNING_RATE = 1e-3
 CLASS_WEIGHTS = [1.0, 3.0]    # dry, water  (sqrt of the 9.5 : 1 imbalance)
-SEED = 2
+SEED = int(sys.argv[1]) if len(sys.argv) > 1 else 42
 BASE = 32
-RUN_NAME = "run2_base32_seed2"
+USE_S2 = True
+IN_CHANNELS = 6 if USE_S2 else 2
+RUN_NAME = f"run3_fusion_seed{SEED}"
 CHECKPOINT = f"checkpoints/{RUN_NAME}_best.pt"
 LOG_FILE = f"{RUN_NAME}_log.csv"
 # --- Reproducibility: same seed -> same crops, shuffles and start weights.
@@ -41,15 +44,15 @@ else:
 print("Device:", device)
 
 # --- Data ----------------------------------------------------------------
-train_set = Sen1Floods11Dataset("train", crop_size=CROP_SIZE)
-valid_set = Sen1Floods11Dataset("valid", crop_size=None)
+train_set = Sen1Floods11Dataset("train", crop_size=CROP_SIZE, use_s2=USE_S2)
+valid_set = Sen1Floods11Dataset("valid", crop_size=None, use_s2=USE_S2)
 # drop_last=True: skip the leftover batch of 4, so BatchNorm always sees 8.
 train_loader = DataLoader(train_set, batch_size=BATCH_SIZE, shuffle=True,
                           num_workers=0, drop_last=True)
 valid_loader = DataLoader(valid_set, batch_size=4, shuffle=False, num_workers=0)
 
 # --- Model, loss, optimiser, schedule ----------------------------------
-model = UNet(base=BASE).to(device)
+model = UNet(in_channels=IN_CHANNELS, base=BASE).to(device)
 # ignore_index=-1: no-data pixels (and the NaN pixels we set to -1) never count.
 loss_fn = nn.CrossEntropyLoss(weight=torch.tensor(CLASS_WEIGHTS, device=device),
                               ignore_index=-1)
