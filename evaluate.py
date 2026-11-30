@@ -22,16 +22,13 @@ from unet_model import UNet
 # --- Settings ----------------------------------------------------------
 # Check the exact names with:  ls checkpoints
 CHECKPOINTS = [
-    "checkpoints/run3_fusion_seed42_best.pt"          # seed 42
-    "checkpoints/run3_fushion_seed1_best.pt",    # seed 1
-    "checkpoints/run3_fushion_seed2_best.pt",    # seed 2
+    "checkpoints/run1_base32_best.pt",          # seed 42
+    "checkpoints/run2_base32_seed1_best.pt",    # seed 1
+    "checkpoints/run2_base32_seed2_best.pt",    # seed 2
 ]
 BASE = 32
-USE_S2 = True
-IN_CHANNELS = 6
 SPLITS = ["valid", "test", "bolivia"]
-RESULTS_FILE = "results_fusion.csv"
-
+RESULTS_FILE = "results.csv"
 
 if torch.cuda.is_available():
     device = "cuda"
@@ -44,7 +41,7 @@ print("Device:", device)
 
 def evaluate(model, split):
     # Full-size chips, no cropping, fixed order.
-    data = Sen1Floods11Dataset(split, crop_size=None, s2=USE_S2)
+    data = Sen1Floods11Dataset(split, crop_size=None)
     loader = DataLoader(data, batch_size=4, shuffle=False, num_workers=0)
 
     # TODO 1 (1 line): put the model in grading mode.
@@ -77,7 +74,7 @@ results = {split: [] for split in SPLITS}
 with open(RESULTS_FILE, "w") as f:
     f.write("checkpoint,split,chips,iou,precision,recall\n")
     for path in CHECKPOINTS:
-         model = UNet(in_channels=IN_CHANNELS, base=BASE).to(device)
+        model = UNet(base=BASE).to(device)
         # map_location: load the weights straight onto our device.
         model.load_state_dict(torch.load(path, map_location=device))
         print("\n" + path)
