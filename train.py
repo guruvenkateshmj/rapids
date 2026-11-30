@@ -24,13 +24,29 @@ BATCH_SIZE = 8
 CROP_SIZE =256
 LEARNING_RATE = 1e-3
 CLASS_WEIGHTS = [1.0, 3.0]    # dry, water  (sqrt of the 9.5 : 1 imbalance)
-SEED = int(sys.argv[1]) if len(sys.argv) > 1 else 42
+# Usage:  python train.py radar 42          (or: fusion 1, radar 2, ...)
+#         python train.py radar 42 smoke    -> 2-epoch test, separate files
+MODE = sys.argv[1] if len(sys.argv) > 1 else "radar"
+if MODE not in ["radar", "fusion"]:
+    sys.exit("Usage: python train.py radar 42   (or: fusion 42)")
+SEED = int(sys.argv[2]) if len(sys.argv) > 2 else 42
+SMOKE = len(sys.argv) > 3 and sys.argv[3] == "smoke"
 BASE = 32
-USE_S2 = True
+USE_S2 = (MODE == "fusion")
 IN_CHANNELS = 6 if USE_S2 else 2
-RUN_NAME = f"run3_fusion_seed{SEED}"
+RUN_NAME = f"{MODE}_seed{SEED}"
+if SMOKE:
+    EPOCHS = 2
+    RUN_NAME = RUN_NAME + "_smoke"
 CHECKPOINT = f"checkpoints/{RUN_NAME}_best.pt"
-LOG_FILE = f"{RUN_NAME}_log.csv"
+LOG_FILE = f"logs/{RUN_NAME}_log.csv"
+
+# Never overwrite a finished run: its log is wiped at the start (line "w"
+# below) and its checkpoint is replaced. So stop here if it already exists.
+if os.path.exists(CHECKPOINT) and not SMOKE:
+    print(f"{CHECKPOINT} already exists. Skipping training.")
+    print("(Delete it first if you really want to retrain.)")
+    sys.exit(0)
 # --- Reproducibility: same seed -> same crops, shuffles and start weights.
 np.random.seed(SEED)
 torch.manual_seed(SEED)
@@ -60,6 +76,7 @@ optimizer = torch.optim.AdamW(model.parameters(), lr=LEARNING_RATE)
 # Cosine: the learning rate glides from 0.001 down to ~0 over all epochs.
 scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=EPOCHS)
 
+os.makedirs("logs", exist_ok=True)
 os.makedirs("checkpoints", exist_ok=True)
 with open(LOG_FILE, "w") as f:
     f.write("epoch,train_loss,val_loss,val_iou,lr,seconds\n")

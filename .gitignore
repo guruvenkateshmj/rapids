@@ -8,3 +8,4 @@ __pycache__/
 .DS_Store
 !figures/*.png
 checkpoints_backup/
+logs/*_smoke*
