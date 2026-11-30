@@ -1,6 +1,8 @@
 .venv/
 data/
-*.png
-__pycache__/
 checkpoints/
+__pycache__/
+*.png
+*.pdf
 *.save
+.DS_Store
