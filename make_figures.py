@@ -23,14 +23,14 @@ ORANGE = "#f47230"    # U-Net, radar + optical
 MISSED = "#ffa600"    # missed water (same orange as error_analysis.py)
 
 RADAR_LOGS = [
-    "logs/run1_base32_log.csv",          # seed 42
-    "logs/run2_base32_seed1_log.csv",    # seed 1 (old name, same model)
-    "logs/run2_base32_seed2_log.csv",    # seed 2 (old name, same model)
+    "logs/radar_seed42_log.csv",          # seed 42
+    "logs/radar_seed1_log.csv",    # seed 1
+    "logs/radar_seed2_log.csv",    # seed 2
 ]
 FUSION_LOGS = [
-    "logs/run3_fusion_seed42_log.csv",
-    "logs/run3_fusion_seed1_log.csv",
-    "logs/run3_fusion_seed2_log.csv",
+    "logs/fusion_seed42_log.csv",
+    "logs/fusion_seed1_log.csv",
+    "logs/fusion_seed2_log.csv",
 ]
 
 # Same look for every figure: no top/right box lines, light grid.

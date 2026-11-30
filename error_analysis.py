@@ -22,7 +22,7 @@ from dataset import Sen1Floods11Dataset
 from unet_model import UNet
 
 # --- Settings -----------------------------------------------------------
-CHECKPOINT = "checkpoints/run1_base32_best.pt"     # seed 42
+CHECKPOINT = "checkpoints/radar_seed42_best.pt"     # seed 42
 BASE = 32
 SPLIT = "valid"                  # change to "bolivia" only for describing
 N_WORST = 8                      # how many worst chips to draw

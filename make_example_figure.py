@@ -21,8 +21,8 @@ from unet_model import UNet
 
 CHIP = "Ghana_1033830"
 SPLIT = "valid"
-RADAR_CHECKPOINT = "checkpoints/run1_base32_best.pt"        # seed 42
-FUSION_CHECKPOINT = "checkpoints/run3_fusion_seed42_best.pt"  # seed 42
+RADAR_CHECKPOINT = "checkpoints/radar_seed42_best.pt"        # seed 42
+FUSION_CHECKPOINT = "checkpoints/fusion_seed42_best.pt"  # seed 42
 OUT_DIR = "figures"
 os.makedirs(OUT_DIR, exist_ok=True)
 

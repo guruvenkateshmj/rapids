@@ -27,14 +27,14 @@ if MODE not in ["radar", "fusion"]:
 
 CHECKPOINTS = {
     "radar": [
-        "checkpoints/run1_base32_best.pt",          # seed 42
-        "checkpoints/run2_base32_seed1_best.pt",    # seed 1
-        "checkpoints/run2_base32_seed2_best.pt",    # seed 2
+        "checkpoints/radar_seed42_best.pt",          # seed 42
+        "checkpoints/radar_seed1_best.pt",    # seed 1
+        "checkpoints/radar_seed2_best.pt",    # seed 2
     ],
     "fusion": [
-        "checkpoints/run3_fusion_seed42_best.pt",
-        "checkpoints/run3_fusion_seed1_best.pt",
-        "checkpoints/run3_fusion_seed2_best.pt",
+        "checkpoints/fusion_seed42_best.pt",
+        "checkpoints/fusion_seed1_best.pt",
+        "checkpoints/fusion_seed2_best.pt",
     ],
 }[MODE]
 BASE = 32
