@@ -62,7 +62,7 @@ def mean_std(rows, split, column):
 
 # --- Results files -----------------------------------------------------
 otsu = read_csv("results/results_otsu.csv")
-radar = read_csv("results/results.csv")
+radar = read_csv("results/results_radar.csv")
 fusion = read_csv("results/results_fusion.csv")
 
 METHODS = [

@@ -11,7 +11,7 @@
 # Self-check: the "valid" IoU of each checkpoint must match (within ~0.001)
 # the best val IoU that training printed for that run. If it doesn't,
 # one of your TODOs is wrong.
-
+import sys
 import statistics
 import torch
 from torch.utils.data import DataLoader
@@ -21,14 +21,27 @@ from unet_model import UNet
 
 # --- Settings ----------------------------------------------------------
 # Check the exact names with:  ls checkpoints
-CHECKPOINTS = [
-    "checkpoints/run1_base32_best.pt",          # seed 42
-    "checkpoints/run2_base32_seed1_best.pt",    # seed 1
-    "checkpoints/run2_base32_seed2_best.pt",    # seed 2
-]
+MODE = sys.argv[1] if len(sys.argv) > 1 else "radar"    # "radar" or "fusion"
+if MODE not in ["radar", "fusion"]:
+    sys.exit("Usage: python evaluate.py radar   (or: fusion)")
+
+CHECKPOINTS = {
+    "radar": [
+        "checkpoints/run1_base32_best.pt",          # seed 42
+        "checkpoints/run2_base32_seed1_best.pt",    # seed 1
+        "checkpoints/run2_base32_seed2_best.pt",    # seed 2
+    ],
+    "fusion": [
+        "checkpoints/run3_fusion_seed42_best.pt",
+        "checkpoints/run3_fusion_seed1_best.pt",
+        "checkpoints/run3_fusion_seed2_best.pt",
+    ],
+}[MODE]
 BASE = 32
+USE_S2 = (MODE == "fusion")              # True only for fusion
+IN_CHANNELS = 6 if USE_S2 else 2
 SPLITS = ["valid", "test", "bolivia"]
-RESULTS_FILE = "results.csv"
+RESULTS_FILE = f"results/results_{MODE}.csv"
 
 if torch.cuda.is_available():
     device = "cuda"
@@ -38,10 +51,9 @@ else:
     device = "cpu"
 print("Device:", device)
 
-
 def evaluate(model, split):
     # Full-size chips, no cropping, fixed order.
-    data = Sen1Floods11Dataset(split, crop_size=None)
+    data = Sen1Floods11Dataset(split, crop_size=None, use_s2=USE_S2)
     loader = DataLoader(data, batch_size=4, shuffle=False, num_workers=0)
 
     # TODO 1 (1 line): put the model in grading mode.
@@ -74,7 +86,7 @@ results = {split: [] for split in SPLITS}
 with open(RESULTS_FILE, "w") as f:
     f.write("checkpoint,split,chips,iou,precision,recall\n")
     for path in CHECKPOINTS:
-        model = UNet(base=BASE).to(device)
+        model = UNet(in_channels=IN_CHANNELS, base=BASE).to(device)
         # map_location: load the weights straight onto our device.
         model.load_state_dict(torch.load(path, map_location=device))
         print("\n" + path)
