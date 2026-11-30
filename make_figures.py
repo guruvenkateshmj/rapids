@@ -22,16 +22,12 @@ BLUE = "#257de0"      # U-Net, radar only
 ORANGE = "#f47230"    # U-Net, radar + optical
 MISSED = "#ffa600"    # missed water (same orange as error_analysis.py)
 
-RADAR_LOGS = [
-    "logs/radar_seed42_log.csv",          # seed 42
-    "logs/radar_seed1_log.csv",    # seed 1
-    "logs/radar_seed2_log.csv",    # seed 2
-]
-FUSION_LOGS = [
-    "logs/fusion_seed42_log.csv",
-    "logs/fusion_seed1_log.csv",
-    "logs/fusion_seed2_log.csv",
-]
+SEEDS = [42, 1, 2, 3, 4]
+RADAR_LOGS = []
+FUSION_LOGS = []
+for seed in SEEDS:
+    RADAR_LOGS.append(f"logs/radar_seed{seed}_log.csv")
+    FUSION_LOGS.append(f"logs/fusion_seed{seed}_log.csv")
 
 # Same look for every figure: no top/right box lines, light grid.
 plt.rcParams.update({
@@ -77,7 +73,7 @@ SPLITS = [
 
 
 def grouped_bars(ax, column, title):
-    # One group of 3 bars per split. Error bars = std over 3 seeds.
+    # One group of 3 bars per split. Error bars = std over 5 seeds.
     width = 0.26
     for i, (name, rows, colour) in enumerate(METHODS):
         for j, (split, _) in enumerate(SPLITS):
@@ -103,7 +99,7 @@ fig, ax = plt.subplots(figsize=(8, 4.8))
 grouped_bars(ax, "iou", "Water IoU (higher is better)")
 ax.set_ylabel("Water IoU")
 ax.legend(loc="upper left", frameon=False, fontsize=9)
-fig.text(0.01, 0.01, "U-Net bars: mean of 3 seeds, error bar = std. "
+fig.text(0.01, 0.01, "U-Net bars: mean of 5 seeds, error bar = std. "
          "Otsu: one fixed method, no seeds.", fontsize=8, color="#666666")
 fig.tight_layout(rect=(0, 0.03, 1, 1))
 fig.savefig(f"{OUT_DIR}/fig1_iou.png", dpi=150)
@@ -129,13 +125,13 @@ print("Saved fig2_precision_recall.png")
 
 # --- Figure 3: training curves -----------------------------------------
 def draw_curves(ax, paths, column, colour, name):
-    # Solid line = mean of the 3 seeds. Shaded band = lowest to highest seed.
+    # Solid line = mean of the 5 seeds. Shaded band = lowest to highest seed.
     runs = []
     for path in paths:
         runs.append([float(r[column]) for r in read_csv(path)])
     epochs = list(range(1, len(runs[0]) + 1))
     mean, low, high = [], [], []
-    for values in zip(*runs):          # values = the 3 seeds at one epoch
+    for values in zip(*runs):          # values = the 5 seeds at one epoch
         mean.append(statistics.mean(values))
         low.append(min(values))
         high.append(max(values))
@@ -158,7 +154,7 @@ axes[2].axvspan(71, 100, color="#cccccc", alpha=0.35, linewidth=0)
 axes[2].text(85.5, 0.42, "plateau\n(epochs 71-100)", ha="center",
              fontsize=8, color="#555555")
 axes[2].legend(loc="lower right", frameon=False, fontsize=9)
-fig.text(0.01, 0.01, "Line = mean of 3 seeds. Band = lowest to highest seed.",
+fig.text(0.01, 0.01, "Line = mean of 5 seeds. Band = lowest to highest seed.",
          fontsize=8, color="#666666")
 fig.tight_layout(rect=(0, 0.04, 1, 1))
 fig.savefig(f"{OUT_DIR}/fig3_training_curves.png", dpi=150)

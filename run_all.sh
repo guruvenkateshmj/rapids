@@ -13,9 +13,9 @@ echo "=== 1. Normalisation stats (train split only) ==="
 python -u 02_compute_stats.py
 python -u 02c_compute_s2_stats.py
 
-echo "=== 2. Training: 2 models x 3 seeds ==="
+echo "=== 2. Training: 2 models x 5 seeds ==="
 for mode in radar fusion; do
-    for seed in 42 1 2; do
+    for seed in 42 1 2 3 4; do
         if [ -f "checkpoints/${mode}_seed${seed}_best.pt" ]; then
             echo "skip ${mode} seed ${seed} (checkpoint exists)"
         else

@@ -24,19 +24,10 @@ from unet_model import UNet
 MODE = sys.argv[1] if len(sys.argv) > 1 else "radar"    # "radar" or "fusion"
 if MODE not in ["radar", "fusion"]:
     sys.exit("Usage: python evaluate.py radar   (or: fusion)")
-
-CHECKPOINTS = {
-    "radar": [
-        "checkpoints/radar_seed42_best.pt",          # seed 42
-        "checkpoints/radar_seed1_best.pt",    # seed 1
-        "checkpoints/radar_seed2_best.pt",    # seed 2
-    ],
-    "fusion": [
-        "checkpoints/fusion_seed42_best.pt",
-        "checkpoints/fusion_seed1_best.pt",
-        "checkpoints/fusion_seed2_best.pt",
-    ],
-}[MODE]
+SEEDS = [42, 1, 2, 3, 4]
+CHECKPOINTS = []
+for seed in SEEDS:
+    CHECKPOINTS.append(f"checkpoints/{MODE}_seed{seed}_best.pt")
 BASE = 32
 USE_S2 = (MODE == "fusion")              # True only for fusion
 IN_CHANNELS = 6 if USE_S2 else 2
