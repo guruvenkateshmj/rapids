@@ -7,9 +7,9 @@
 ![Test IoU](https://img.shields.io/badge/test%20water%20IoU-0.852-f47230)
 ![Hardware](https://img.shields.io/badge/trained%20on-MacBook%20M4-555555?logo=apple&logoColor=white)
 
-Floods and clouds tend to arrive together, and clouds blind optical satellites. Radar doesn't care about clouds. So the question I started with was simple: how well can a small U-Net find flood water using Sentinel-1 radar alone? And what changes when you also give it four Sentinel-2 optical bands?
+Unpredictable weather is biggest probelm during flood and disaster so we i tend to use multiple models as the  clouds blind optical satellites. Radar doesn't care about clouds. So the question I started with was simple: how well can a small U-Net find flood water using Sentinel-1 radar alone? And what changes when you also give it four Sentinel-2 optical bands?
 
-This repo is the first piece of RAPIDS, a disaster-response project I'm building. It's the only piece that exists so far. I trained every model here on a MacBook (M4, using Apple's MPS GPU), with 3 random seeds per setup.
+This phase is the first piece of RAPIDS, a disaster-response project I'm building.This is the imporatant part of the whole projects pipeline and the first step in the RAPIDS pipeline. I trained every model here on a MacBook (M4, using Apple's MPS GPU), with 3 random seeds per setup.CLAUDE coding and AI is used to assist my coding and i personally created teh architecture analyzedd the seeds and chips and the output image and came to the conclusion of grouping different satellite imaging to better output. Also i used hugging face open model and thats why the model is tested on bolivia with the model set of 1.75M.
 
 <p align="center">
   <img src="figures/fig5_example_chip.png" width="100%">
