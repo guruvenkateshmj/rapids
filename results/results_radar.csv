@@ -8,3 +8,9 @@ checkpoints/radar_seed1_best.pt,bolivia,15,0.631912,0.849024,0.711908
 checkpoints/radar_seed2_best.pt,valid,89,0.638230,0.762728,0.796337
 checkpoints/radar_seed2_best.pt,test,90,0.652115,0.766258,0.814048
 checkpoints/radar_seed2_best.pt,bolivia,15,0.703500,0.842561,0.809974
+checkpoints/radar_seed3_best.pt,valid,89,0.638356,0.788266,0.770465
+checkpoints/radar_seed3_best.pt,test,90,0.672242,0.818248,0.790241
+checkpoints/radar_seed3_best.pt,bolivia,15,0.633425,0.856377,0.708713
+checkpoints/radar_seed4_best.pt,valid,89,0.636352,0.779954,0.775597
+checkpoints/radar_seed4_best.pt,test,90,0.673110,0.815004,0.794500
+checkpoints/radar_seed4_best.pt,bolivia,15,0.630271,0.860723,0.701851

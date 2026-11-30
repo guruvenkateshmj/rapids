@@ -8,3 +8,9 @@ checkpoints/fusion_seed1_best.pt,bolivia,15,0.794764,0.901715,0.870142
 checkpoints/fusion_seed2_best.pt,valid,89,0.835862,0.902397,0.918940
 checkpoints/fusion_seed2_best.pt,test,90,0.853151,0.914011,0.927604
 checkpoints/fusion_seed2_best.pt,bolivia,15,0.797312,0.911003,0.864661
+checkpoints/fusion_seed3_best.pt,valid,89,0.837729,0.903186,0.920377
+checkpoints/fusion_seed3_best.pt,test,90,0.854575,0.912605,0.930745
+checkpoints/fusion_seed3_best.pt,bolivia,15,0.778105,0.920942,0.833800
+checkpoints/fusion_seed4_best.pt,valid,89,0.832887,0.907527,0.910127
+checkpoints/fusion_seed4_best.pt,test,90,0.850806,0.917123,0.921668
+checkpoints/fusion_seed4_best.pt,bolivia,15,0.752272,0.937134,0.792253

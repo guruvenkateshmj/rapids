@@ -15,9 +15,19 @@ checkpoints/fusion_seed2_best.pt
   test     ( 90 chips)  IoU 0.8532  precision 0.9140  recall 0.9276
   bolivia  ( 15 chips)  IoU 0.7973  precision 0.9110  recall 0.8647
 
-Mean +/- std over 3 seeds
-  valid     IoU 0.8337 +/- 0.0021  precision 0.8942 +/- 0.0071  recall 0.9250 +/- 0.0053
-  test      IoU 0.8519 +/- 0.0016  precision 0.9077 +/- 0.0062  recall 0.9327 +/- 0.0047
-  bolivia   IoU 0.7950 +/- 0.0022  precision 0.9105 +/- 0.0086  recall 0.8625 +/- 0.0089
+checkpoints/fusion_seed3_best.pt
+  valid    ( 89 chips)  IoU 0.8377  precision 0.9032  recall 0.9204
+  test     ( 90 chips)  IoU 0.8546  precision 0.9126  recall 0.9307
+  bolivia  ( 15 chips)  IoU 0.7781  precision 0.9209  recall 0.8338
+
+checkpoints/fusion_seed4_best.pt
+  valid    ( 89 chips)  IoU 0.8329  precision 0.9075  recall 0.9101
+  test     ( 90 chips)  IoU 0.8508  precision 0.9171  recall 0.9217
+  bolivia  ( 15 chips)  IoU 0.7523  precision 0.9371  recall 0.7923
+
+Mean +/- std over 5 seeds
+  valid     IoU 0.8344 +/- 0.0024  precision 0.8986 +/- 0.0081  recall 0.9211 +/- 0.0075
+  test      IoU 0.8522 +/- 0.0018  precision 0.9106 +/- 0.0061  recall 0.9301 +/- 0.0058
+  bolivia   IoU 0.7831 +/- 0.0188  precision 0.9179 +/- 0.0131  recall 0.8427 +/- 0.0315
 
 Saved results/results_fusion.csv
