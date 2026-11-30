@@ -1,5 +1,5 @@
 # Baseline: Otsu thresholding (classic, no deep learning, no training).
-# Run from the repo root:  python -u otsu_baseline.py | tee results_otsu.txt
+# Run from the repo root:  python -u otsu_baseline.py | tee results/results_otsu.txt
 #
 # Sen1Floods11 ships ready-made Otsu water masks computed from the radar
 # (folder S1OtsuLabelHand). We score them against the hand labels, using
@@ -45,11 +45,11 @@ def evaluate_otsu(split):
     return iou, precision, recall, len(data)
 
 
-with open("results_otsu.csv", "w") as f:
+with open("results/results_otsu.csv", "w") as f:
     f.write("method,split,chips,iou,precision,recall\n")
     for split in SPLITS:
         iou, precision, recall, n = evaluate_otsu(split)
         print(f"  {split:8s} ({n:3d} chips)  IoU {iou:.4f}  "
               f"precision {precision:.4f}  recall {recall:.4f}")
         f.write(f"otsu,{split},{n},{iou:.6f},{precision:.6f},{recall:.6f}\n")
-print("\nSaved results_otsu.csv")
+print("\nSaved results/results_otsu.csv")
