@@ -7,9 +7,9 @@
 ![Test IoU](https://img.shields.io/badge/test%20water%20IoU-0.852-f47230)
 ![Hardware](https://img.shields.io/badge/trained%20on-MacBook%20M4-555555?logo=apple&logoColor=white)
 
-Unpredictable weather is biggest probelm during flood and disaster so we i tend to use multiple models as the  clouds blind optical satellites. Radar doesn't care about clouds. So the question I started with was simple: how well can a small U-Net find flood water using Sentinel-1 radar alone? And what changes when you also give it four Sentinel-2 optical bands?
+Unpredictable weather is the biggest problem during floods: clouds blind optical satellites, and floods usually come with clouds. Radar doesn't care about clouds. So the question I started with was simple: how well can a small U-Net find flood water using Sentinel-1 radar alone? And what changes when you also give it four Sentinel-2 optical bands?
 
-This phase is the first piece of RAPIDS, a disaster-response project I'm building.This is the imporatant part of the whole projects pipeline and the first step in the RAPIDS pipeline. I trained every model here on a MacBook (M4, using Apple's MPS GPU), with 3 random seeds per setup.CLAUDE coding and AI is used to assist my coding and i personally created teh architecture analyzedd the seeds and chips and the output image and came to the conclusion of grouping different satellite imaging to better output. Also i used hugging face open model and thats why the model is tested on bolivia with the model set of 1.75M.
+This phase is the first piece of RAPIDS, a disaster-response project I'm building, and the first step of its pipeline. I trained every model here on a MacBook (M4, using Apple's MPS GPU), with 5 random seeds per setup. I used Claude as a coding assistant and tutor (details in "How I built this" below). I made the design decisions, analysed the seeds, the chips and the error maps myself, and that analysis is what led me to combine radar with optical imagery.
 
 <p align="center">
   <img src="figures/fig5_example_chip.png" width="100%">
@@ -21,10 +21,10 @@ This phase is the first piece of RAPIDS, a disaster-response project I'm buildin
 | Model | Test IoU (90 chips) | Bolivia IoU (15 chips, never seen) |
 |---|---|---|
 | Otsu threshold (baseline) | 0.554 | 0.718 |
-| U-Net, radar only | 0.658 ± 0.007 | 0.651 ± 0.046 |
-| U-Net, radar + optical | **0.852 ± 0.002** | **0.795 ± 0.002** |
+| U-Net, radar only | 0.664 ± 0.009 | 0.643 ± 0.034 |
+| U-Net, radar + optical | **0.852 ± 0.002** | **0.783 ± 0.019** |
 
-Water IoU, pooled over all pixels of a split. U-Net rows are the mean ± std over 3 seeds (42, 1, 2). Otsu has no seeds, so it's a single number. All three are scored on exactly the same pixels.
+Water IoU, pooled over all pixels of a split. U-Net rows are the mean ± std over 5 seeds (42, 1, 2, 3, 4). Otsu has no seeds, so it's a single number. All three are scored on exactly the same pixels.
 
 <p align="center">
   <img src="figures/fig1_iou.png" width="75%">
@@ -33,8 +33,8 @@ Water IoU, pooled over all pixels of a split. U-Net rows are the mean ± std ove
 Three things stand out to me:
 
 - Adding the optical bands raised test IoU by about 0.19. That's the biggest gain in the project by far.
-- On Bolivia, the old-school Otsu threshold beat my radar-only U-Net (0.718 vs 0.651). I didn't expect that. My guess is domain shift: Otsu picks a fresh threshold for every chip, while the U-Net learned fixed patterns from other countries. The radar model also wobbles a lot there (seeds score 0.62, 0.63 and 0.70).
-- The fusion model is ahead on both splits and barely moves between seeds.
+- On Bolivia, the old-school Otsu threshold beat my radar-only U-Net (0.718 vs 0.643). I didn't expect that. My guess is domain shift: Otsu picks a fresh threshold for every chip, while the U-Net learned fixed patterns from other countries. The radar model also wobbles a lot there: its 5 seeds range from 0.62 to 0.70, and every one of them stays below Otsu.
+- The fusion model is ahead on both splits. On test it barely moves between seeds (std 0.002), but on Bolivia its seeds spread almost 10 times more (0.75 to 0.80). With 3 seeds that spread was invisible; seeds 3 and 4 revealed it.
 
 ### Precision and recall
 
@@ -42,7 +42,7 @@ Three things stand out to me:
   <img src="figures/fig2_precision_recall.png" width="100%">
 </p>
 
-IoU alone hides what kind of mistake a model makes. On Bolivia, the radar model is careful but misses water: precision 0.85, recall 0.74. Otsu goes the other way. It finds more of the water (recall 0.87) and pays for it with more false alarms (precision 0.80). Fusion lifts precision to 0.91 while keeping recall at 0.86, which is still slightly below Otsu's.
+IoU alone hides what kind of mistake a model makes. On Bolivia, the radar model is careful but misses water: precision 0.85, recall 0.73. Otsu goes the other way. It finds more of the water (recall 0.87) and pays for it with more false alarms (precision 0.80). Fusion lifts precision to 0.92 and recall to 0.84, which is still below Otsu's 0.87.
 
 ### Training
 
@@ -54,8 +54,8 @@ Both models stop improving well before epoch 100, and validation loss keeps slid
 
 | | Best epoch (val) | Plateau, epochs 71-100 (val) |
 |---|---|---|
-| Radar only | 0.636 ± 0.002 | 0.622 ± 0.001 |
-| Radar + optical | 0.834 ± 0.002 | 0.814 ± 0.005 |
+| Radar only | 0.637 ± 0.002 | 0.624 ± 0.003 |
+| Radar + optical | 0.834 ± 0.002 | 0.814 ± 0.004 |
 
 The test and Bolivia numbers above come from the best-epoch checkpoints. I didn't tune anything on the test or Bolivia splits.
 
@@ -104,7 +104,7 @@ Put Sen1Floods11 v1.1 in `data/sen1floods11_v1.1/` (the folder should contain `d
 caffeinate -i bash run_all.sh     # on a Mac (keeps it awake); elsewhere: bash run_all.sh
 ```
 
-It computes the normalisation stats, trains 2 models × 3 seeds, evaluates them, runs the Otsu baseline and the error analysis, and redraws every figure. On a MacBook M4 training takes about 3 hours in total (around 20 minutes per radar run, 30 per fusion run). Any run that already has a checkpoint is skipped, so re-running only re-evaluates.
+It computes the normalisation stats, trains 2 models × 5 seeds, evaluates them, runs the Otsu baseline and the error analysis, and redraws every figure. On a MacBook M4 training takes about 4.5 hours in total (around 20 minutes per radar run, 30 per fusion run). Any run that already has a checkpoint is skipped, so re-running only re-evaluates.
 
 Single steps, if you want them:
 
@@ -122,8 +122,8 @@ python evaluate.py radar          # or: fusion
 
 | File | What it is |
 |---|---|
-| `logs/radar_seed{42,1,2}_log.csv` | Radar only, one log per seed |
-| `logs/fusion_seed{42,1,2}_log.csv` | Radar + optical, one log per seed |
+| `logs/radar_seed{42,1,2,3,4}_log.csv` | Radar only, one log per seed |
+| `logs/fusion_seed{42,1,2,3,4}_log.csv` | Radar + optical, one log per seed |
 | `logs/*.txt` | Console output of the same runs |
 | `logs/run2_base64_log.csv` | A wider model (64 channels) I tried. I overwrote most of its log by accident, so only epoch 1 survives and I don't report it. |
 | `logs/run2_smoke.txt` | An early 2-epoch test run |
@@ -138,7 +138,7 @@ I'd rather list these myself than have someone else find them.
 - **The labels come partly from the optical image.** Sen1Floods11's hand labels were drawn with Sentinel-2 imagery in view. You can see it in the example at the top: the label's no-data area at the bottom matches the clouds in the optical image. So when the fusion model sees optical bands, it is partly looking at the same thing the labeller looked at. Some of the 0.19 gain may come from that rather than from better flood detection. I haven't measured how much.
 - **No cloud handling.** In a real flood, the optical image is often clouded over. The fusion numbers assume a usable optical image exists. That's a big assumption.
 - **Bolivia is small.** 15 chips from one event. Treat the Bolivia numbers as a hint, not a verdict.
-- **3 seeds is few.** A std from three values is a rough estimate.
+- **5 seeds is still few.** Going from 3 to 5 seeds showed that the Bolivia spread had been underestimated almost 10 times; more seeds could widen it again.
 - **I didn't make the Otsu masks.** They ship with the dataset, and I don't know the exact settings used to make them.
 - **No comparison with published models yet.** Papers on Sen1Floods11 use different metrics, bands and splits. I haven't checked them carefully enough to put my numbers next to theirs, so I don't.
 
