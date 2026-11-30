@@ -12,10 +12,11 @@ Worst chips:
   Paraguay_305760    IoU 0.421  water  16.7%  FP  16,469  FN  18,392
   Spain_4282030      IoU 0.733  water  37.4%  FP  24,425  FN   8,269
   India_1050276      IoU 0.431  water  19.2%  FP   7,994  FN  24,436
-Best chips:
-  Paraguay_7894      IoU 0.000  water   0.0%
-  Paraguay_205585    IoU 0.000  water   0.0%
-  Ghana_142312       IoU 0.000  water   0.0%
+
+Best chips (highest IoU):
+  Spain_7604243      IoU 0.905  water   8.0%
+  USA_366607         IoU 0.909  water  18.8%
+  Mekong_977338      IoU 0.934  water  37.1%
 
 Mean per-chip IoU by country:
   Ghana        0.324   (7 chips)

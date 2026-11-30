@@ -95,8 +95,9 @@ print("\nWorst chips:")
 for r in scored[:N_WORST]:
     print(f"  {r['chip']:<18} IoU {r['iou']:.3f}  water {r['water_pct']:5.1f}%  "
           f"FP {r['fp']:>7,}  FN {r['fn']:>7,}")
-print("Best chips:")
-for r in scored[-3:]:
+print("\nBest chips (highest IoU):")
+by_iou = sorted(scored, key=lambda r: r["iou"])
+for r in by_iou[-3:]:
     print(f"  {r['chip']:<18} IoU {r['iou']:.3f}  water {r['water_pct']:5.1f}%")
 
 print("\nMean per-chip IoU by country:")
