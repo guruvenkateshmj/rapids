@@ -2,4 +2,4 @@
   test     ( 90 chips)  IoU 0.5545  precision 0.6820  recall 0.7478
   bolivia  ( 15 chips)  IoU 0.7176  precision 0.8035  recall 0.8704
 
-Saved results_otsu.csv
+Saved results/results_otsu.csv
