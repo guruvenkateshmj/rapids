@@ -1,0 +1,4 @@
+method,split,chips,iou,precision,recall
+otsu,valid,89,0.506662,0.633975,0.716150
+otsu,test,90,0.554462,0.682018,0.747769
+otsu,bolivia,15,0.717627,0.803471,0.870412
