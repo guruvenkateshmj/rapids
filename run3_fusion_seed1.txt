@@ -1,0 +1,104 @@
+Device: mps
+Epoch   1/100  train_loss 0.3885  val_loss 0.2394  val_IoU 0.5527  lr 0.001000  70.8s  <- best, saved
+Epoch   2/100  train_loss 0.2506  val_loss 0.1627  val_IoU 0.6802  lr 0.001000  17.2s  <- best, saved
+Epoch   3/100  train_loss 0.1964  val_loss 0.1437  val_IoU 0.7415  lr 0.000999  63.4s  <- best, saved
+Epoch   4/100  train_loss 0.1838  val_loss 0.1328  val_IoU 0.6352  lr 0.000998  99.7s
+Epoch   5/100  train_loss 0.1651  val_loss 0.1182  val_IoU 0.7343  lr 0.000996  17.2s
+Epoch   6/100  train_loss 0.1768  val_loss 0.1946  val_IoU 0.5671  lr 0.000994  17.0s
+Epoch   7/100  train_loss 0.1498  val_loss 0.1196  val_IoU 0.7347  lr 0.000991  68.8s
+Epoch   8/100  train_loss 0.1582  val_loss 0.1195  val_IoU 0.7893  lr 0.000988  17.1s  <- best, saved
+Epoch   9/100  train_loss 0.2039  val_loss 0.1128  val_IoU 0.6994  lr 0.000984  17.0s
+Epoch  10/100  train_loss 0.1499  val_loss 0.1160  val_IoU 0.7998  lr 0.000980  73.3s  <- best, saved
+Epoch  11/100  train_loss 0.1512  val_loss 0.1245  val_IoU 0.6763  lr 0.000976  17.0s
+Epoch  12/100  train_loss 0.1488  val_loss 0.1116  val_IoU 0.6879  lr 0.000970  16.9s
+Epoch  13/100  train_loss 0.1635  val_loss 0.1039  val_IoU 0.7643  lr 0.000965  70.1s
+Epoch  14/100  train_loss 0.1449  val_loss 0.1035  val_IoU 0.7963  lr 0.000959  16.9s
+Epoch  15/100  train_loss 0.1437  val_loss 0.1212  val_IoU 0.7955  lr 0.000952  62.0s
+Epoch  16/100  train_loss 0.1435  val_loss 0.1004  val_IoU 0.7908  lr 0.000946  17.5s
+Epoch  17/100  train_loss 0.1282  val_loss 0.1025  val_IoU 0.8058  lr 0.000938  17.0s  <- best, saved
+Epoch  18/100  train_loss 0.1297  val_loss 0.1074  val_IoU 0.8139  lr 0.000930  64.4s  <- best, saved
+Epoch  19/100  train_loss 0.1593  val_loss 0.0985  val_IoU 0.7502  lr 0.000922  17.2s
+Epoch  20/100  train_loss 0.1516  val_loss 0.0913  val_IoU 0.8146  lr 0.000914  17.1s  <- best, saved
+Epoch  21/100  train_loss 0.1466  val_loss 0.1474  val_IoU 0.7536  lr 0.000905  70.3s
+Epoch  22/100  train_loss 0.1477  val_loss 0.0989  val_IoU 0.8018  lr 0.000895  17.0s
+Epoch  23/100  train_loss 0.1299  val_loss 0.0903  val_IoU 0.7804  lr 0.000885  17.1s
+Epoch  24/100  train_loss 0.1344  val_loss 0.0982  val_IoU 0.7654  lr 0.000875  56.5s
+Epoch  25/100  train_loss 0.1594  val_loss 0.1072  val_IoU 0.8020  lr 0.000864  17.0s
+Epoch  26/100  train_loss 0.1384  val_loss 0.1030  val_IoU 0.7996  lr 0.000854  62.8s
+Epoch  27/100  train_loss 0.1508  val_loss 0.1050  val_IoU 0.6990  lr 0.000842  17.1s
+Epoch  28/100  train_loss 0.1197  val_loss 0.0943  val_IoU 0.8204  lr 0.000831  17.1s  <- best, saved
+Epoch  29/100  train_loss 0.1479  val_loss 0.1239  val_IoU 0.6105  lr 0.000819  17.0s
+Epoch  30/100  train_loss 0.1323  val_loss 0.0947  val_IoU 0.7602  lr 0.000806  98.3s
+Epoch  31/100  train_loss 0.1196  val_loss 0.0944  val_IoU 0.7337  lr 0.000794  17.1s
+Epoch  32/100  train_loss 0.1195  val_loss 0.0858  val_IoU 0.8142  lr 0.000781  17.1s
+Epoch  33/100  train_loss 0.1197  val_loss 0.0872  val_IoU 0.8110  lr 0.000768  71.4s
+Epoch  34/100  train_loss 0.1120  val_loss 0.0901  val_IoU 0.8171  lr 0.000755  17.0s
+Epoch  35/100  train_loss 0.1418  val_loss 0.1051  val_IoU 0.7843  lr 0.000741  16.9s
+Epoch  36/100  train_loss 0.1177  val_loss 0.0961  val_IoU 0.8070  lr 0.000727  55.9s
+Epoch  37/100  train_loss 0.1225  val_loss 0.0879  val_IoU 0.8139  lr 0.000713  16.8s
+Epoch  38/100  train_loss 0.1122  val_loss 0.0847  val_IoU 0.8132  lr 0.000699  59.6s
+Epoch  39/100  train_loss 0.1069  val_loss 0.0883  val_IoU 0.7983  lr 0.000684  18.8s
+Epoch  40/100  train_loss 0.1156  val_loss 0.0919  val_IoU 0.8034  lr 0.000669  18.0s
+Epoch  41/100  train_loss 0.1117  val_loss 0.0984  val_IoU 0.7075  lr 0.000655  17.2s
+Epoch  42/100  train_loss 0.1138  val_loss 0.0945  val_IoU 0.8224  lr 0.000639  18.3s  <- best, saved
+Epoch  43/100  train_loss 0.1323  val_loss 0.0959  val_IoU 0.8194  lr 0.000624  17.3s
+Epoch  44/100  train_loss 0.0994  val_loss 0.0904  val_IoU 0.8266  lr 0.000609  17.3s  <- best, saved
+Epoch  45/100  train_loss 0.0965  val_loss 0.0934  val_IoU 0.8217  lr 0.000594  17.1s
+Epoch  46/100  train_loss 0.1017  val_loss 0.0874  val_IoU 0.7603  lr 0.000578  17.3s
+Epoch  47/100  train_loss 0.1227  val_loss 0.0924  val_IoU 0.7284  lr 0.000563  17.1s
+Epoch  48/100  train_loss 0.1034  val_loss 0.0907  val_IoU 0.7893  lr 0.000547  18.4s
+Epoch  49/100  train_loss 0.1102  val_loss 0.0848  val_IoU 0.7777  lr 0.000531  17.8s
+Epoch  50/100  train_loss 0.1094  val_loss 0.0835  val_IoU 0.8060  lr 0.000516  17.2s
+Epoch  51/100  train_loss 0.1147  val_loss 0.0862  val_IoU 0.7890  lr 0.000500  17.1s
+Epoch  52/100  train_loss 0.1014  val_loss 0.0832  val_IoU 0.8048  lr 0.000484  17.1s
+Epoch  53/100  train_loss 0.1018  val_loss 0.0867  val_IoU 0.7976  lr 0.000469  17.1s
+Epoch  54/100  train_loss 0.0976  val_loss 0.0850  val_IoU 0.8183  lr 0.000453  17.1s
+Epoch  55/100  train_loss 0.1055  val_loss 0.0868  val_IoU 0.8282  lr 0.000437  17.2s  <- best, saved
+Epoch  56/100  train_loss 0.1013  val_loss 0.0857  val_IoU 0.7867  lr 0.000422  17.1s
+Epoch  57/100  train_loss 0.0965  val_loss 0.0832  val_IoU 0.8204  lr 0.000406  17.2s
+Epoch  58/100  train_loss 0.0981  val_loss 0.0786  val_IoU 0.8077  lr 0.000391  17.1s
+Epoch  59/100  train_loss 0.1069  val_loss 0.0862  val_IoU 0.7919  lr 0.000376  17.0s
+Epoch  60/100  train_loss 0.1039  val_loss 0.0860  val_IoU 0.8298  lr 0.000361  17.2s  <- best, saved
+Epoch  61/100  train_loss 0.0977  val_loss 0.0882  val_IoU 0.8026  lr 0.000345  17.1s
+Epoch  62/100  train_loss 0.0987  val_loss 0.0831  val_IoU 0.8280  lr 0.000331  17.1s
+Epoch  63/100  train_loss 0.1043  val_loss 0.0802  val_IoU 0.8168  lr 0.000316  17.1s
+Epoch  64/100  train_loss 0.0973  val_loss 0.0825  val_IoU 0.8157  lr 0.000301  17.1s
+Epoch  65/100  train_loss 0.0899  val_loss 0.0799  val_IoU 0.8275  lr 0.000287  17.1s
+Epoch  66/100  train_loss 0.1059  val_loss 0.0831  val_IoU 0.8293  lr 0.000273  17.1s
+Epoch  67/100  train_loss 0.1008  val_loss 0.0821  val_IoU 0.7718  lr 0.000259  17.1s
+Epoch  68/100  train_loss 0.0926  val_loss 0.0804  val_IoU 0.8220  lr 0.000245  17.1s
+Epoch  69/100  train_loss 0.1021  val_loss 0.0833  val_IoU 0.7980  lr 0.000232  17.0s
+Epoch  70/100  train_loss 0.0967  val_loss 0.0805  val_IoU 0.8195  lr 0.000219  17.1s
+Epoch  71/100  train_loss 0.1087  val_loss 0.0848  val_IoU 0.8242  lr 0.000206  17.1s
+Epoch  72/100  train_loss 0.0962  val_loss 0.0834  val_IoU 0.8250  lr 0.000194  17.1s
+Epoch  73/100  train_loss 0.1130  val_loss 0.0905  val_IoU 0.8142  lr 0.000181  17.1s
+Epoch  74/100  train_loss 0.0988  val_loss 0.0818  val_IoU 0.8165  lr 0.000169  17.1s
+Epoch  75/100  train_loss 0.0946  val_loss 0.0829  val_IoU 0.8204  lr 0.000158  17.1s
+Epoch  76/100  train_loss 0.1020  val_loss 0.0796  val_IoU 0.8165  lr 0.000146  17.1s
+Epoch  77/100  train_loss 0.1090  val_loss 0.0790  val_IoU 0.7986  lr 0.000136  17.1s
+Epoch  78/100  train_loss 0.1029  val_loss 0.0819  val_IoU 0.8000  lr 0.000125  17.1s
+Epoch  79/100  train_loss 0.0962  val_loss 0.0786  val_IoU 0.8287  lr 0.000115  17.1s
+Epoch  80/100  train_loss 0.0967  val_loss 0.0780  val_IoU 0.8149  lr 0.000105  17.0s
+Epoch  81/100  train_loss 0.0928  val_loss 0.0787  val_IoU 0.8200  lr 0.000095  17.2s
+Epoch  82/100  train_loss 0.0882  val_loss 0.0812  val_IoU 0.8262  lr 0.000086  17.0s
+Epoch  83/100  train_loss 0.0942  val_loss 0.0813  val_IoU 0.8224  lr 0.000078  17.1s
+Epoch  84/100  train_loss 0.0922  val_loss 0.0818  val_IoU 0.8164  lr 0.000070  17.4s
+Epoch  85/100  train_loss 0.0988  val_loss 0.0805  val_IoU 0.8149  lr 0.000062  17.2s
+Epoch  86/100  train_loss 0.0931  val_loss 0.0817  val_IoU 0.8237  lr 0.000054  17.1s
+Epoch  87/100  train_loss 0.0934  val_loss 0.0804  val_IoU 0.8053  lr 0.000048  17.2s
+Epoch  88/100  train_loss 0.0968  val_loss 0.0795  val_IoU 0.8317  lr 0.000041  17.2s  <- best, saved
+Epoch  89/100  train_loss 0.0842  val_loss 0.0778  val_IoU 0.8173  lr 0.000035  17.1s
+Epoch  90/100  train_loss 0.0946  val_loss 0.0788  val_IoU 0.8275  lr 0.000030  17.1s
+Epoch  91/100  train_loss 0.0887  val_loss 0.0788  val_IoU 0.8241  lr 0.000024  17.1s
+Epoch  92/100  train_loss 0.0969  val_loss 0.0803  val_IoU 0.8266  lr 0.000020  17.3s
+Epoch  93/100  train_loss 0.0966  val_loss 0.0788  val_IoU 0.8200  lr 0.000016  17.4s
+Epoch  94/100  train_loss 0.0880  val_loss 0.0785  val_IoU 0.8228  lr 0.000012  17.1s
+Epoch  95/100  train_loss 0.0959  val_loss 0.0782  val_IoU 0.8181  lr 0.000009  17.2s
+Epoch  96/100  train_loss 0.1038  val_loss 0.0791  val_IoU 0.8279  lr 0.000006  17.1s
+Epoch  97/100  train_loss 0.0834  val_loss 0.0791  val_IoU 0.8042  lr 0.000004  17.0s
+Epoch  98/100  train_loss 0.0911  val_loss 0.0784  val_IoU 0.8151  lr 0.000002  17.1s
+Epoch  99/100  train_loss 0.0902  val_loss 0.0786  val_IoU 0.8215  lr 0.000001  17.1s
+Epoch 100/100  train_loss 0.0938  val_loss 0.0802  val_IoU 0.8261  lr 0.000000  17.1s
+
+Best val IoU 0.8317 at epoch 88  -> checkpoints/run3_fusion_seed1_best.pt
+Average 25.1 s per epoch  ->  100 epochs ~ 42 min
