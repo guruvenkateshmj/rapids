@@ -95,38 +95,39 @@ I scored every validation chip separately with the radar-only model and looked a
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install torch rasterio numpy matplotlib
+pip install -r requirements.txt
 ```
 
-Put Sen1Floods11 v1.1 in `data/sen1floods11_v1.1/` (the folder should contain `data/` and `splits/`). Then, from the repo root:
+Put Sen1Floods11 v1.1 in `data/sen1floods11_v1.1/` (the folder should contain `data/` and `splits/`). Then one command runs the whole pipeline:
 
 ```bash
-python 02_compute_stats.py           # radar mean/std from the train split -> stats.json
-python 02c_compute_s2_stats.py       # optical mean/std -> stats_s2.json
-python train.py 42                   # one training run, seed 42
-python evaluate.py                   # radar-only checkpoints
-python evaluate_fusion.py            # fusion checkpoints
-python otsu_baseline.py              # Otsu baseline on the same pixels
-python error_analysis.py             # per-chip scores and error maps
-python make_figures.py               # figures 1-4 (only needs the CSV files)
-python make_example_figure.py        # figure 5 (needs data + checkpoints)
+caffeinate -i bash run_all.sh     # on a Mac (keeps it awake); elsewhere: bash run_all.sh
 ```
 
-A few honest notes on running it:
-- `train.py` is currently set up for the fusion runs (`USE_S2 = True`). For radar only, set `USE_S2 = False` and change `RUN_NAME`.
-- The scripts write their logs and results to the repo root. I moved them into `logs/` and `results/` by hand afterwards.
-- `data/` and `checkpoints/` are not in the repo. The data is public, and the checkpoints are about 8 MB each if anyone wants them.
+It computes the normalisation stats, trains 2 models × 3 seeds, evaluates them, runs the Otsu baseline and the error analysis, and redraws every figure. On a MacBook M4 training takes about 3 hours in total (around 20 minutes per radar run, 30 per fusion run). Any run that already has a checkpoint is skipped, so re-running only re-evaluates.
+
+Single steps, if you want them:
+
+```bash
+python train.py radar 42          # or: fusion 1, radar 2, ...
+python train.py radar 42 smoke    # 2-epoch check, writes separate *_smoke files
+python evaluate.py radar          # or: fusion
+```
+
+`train.py` refuses to overwrite a finished run, because starting a run wipes its log. Delete the checkpoint first if you really want to retrain.
+
+`data/` and `checkpoints/` are not in the repo. The data is public, and the checkpoints are about 8 MB each if anyone wants them.
 
 ## Which file is which
 
 | File | What it is |
 |---|---|
-| `logs/run1_base32_log.csv` | Radar only, seed 42 |
-| `logs/run2_base32_seed1_log.csv`, `..._seed2_log.csv` | Radar only, seeds 1 and 2. Same model as run 1. The "run2" in the name is historical. |
-| `logs/run2_base64_log.csv` | A wider model (64 channels) I tried. I overwrote most of its log by accident, so only epoch 1 survives and I don't report it. |
-| `logs/run3_fusion_seed*_log.csv` | Radar + optical, seeds 42, 1 and 2 |
+| `logs/radar_seed{42,1,2}_log.csv` | Radar only, one log per seed |
+| `logs/fusion_seed{42,1,2}_log.csv` | Radar + optical, one log per seed |
 | `logs/*.txt` | Console output of the same runs |
-| `results/results.csv`, `results_fusion.csv`, `results_otsu.csv` | Scores per checkpoint and split (what the figures read) |
+| `logs/run2_base64_log.csv` | A wider model (64 channels) I tried. I overwrote most of its log by accident, so only epoch 1 survives and I don't report it. |
+| `logs/run2_smoke.txt` | An early 2-epoch test run |
+| `results/results_radar.csv`, `results_fusion.csv`, `results_otsu.csv` | Scores per checkpoint and split (what the figures read) |
 | `results/nan_check.txt`, `s2_stats.txt` | Data checks before training |
 | `error_analysis/valid/per_chip.csv` | Per-chip scores for the radar model on validation |
 
