@@ -90,6 +90,21 @@ I scored every validation chip separately with the radar-only model and looked a
 
 **Training.** Cross-entropy with class weights 1 (dry) and 3 (water), because water is about 1 pixel in 10. AdamW, learning rate 1e-3 with a cosine schedule, batch size 8, 100 epochs, random 256 × 256 crops. Evaluation always uses the full 512 × 512 chips.
 
+## Quick start
+
+```bash
+# 1. Clone
+git clone https://github.com/guruvenkateshmj/rapids.git
+cd rapids
+
+# 2. One command does the rest (env + data + full pipeline)
+bash setup.sh
+```
+
+`setup.sh` creates a virtual environment, installs dependencies, downloads Sen1Floods11 v1.1 from [Hugging Face](https://huggingface.co/datasets/cloudtostreet/Sen1Floods11) (~30 GB), and runs the full pipeline. It will pause and ask you to log in to Hugging Face before downloading — the dataset requires a free account and accepting its terms.
+
+On a MacBook M4, the pipeline takes about 4.5 hours in total. On a CUDA GPU expect around 1 hour.
+
 ## Run it yourself
 
 ```bash
